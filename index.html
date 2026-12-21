@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="bs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Moje kuće</title>
+<style>
+body{margin:0;font-family:system-ui,sans-serif;background:#111;color:#eee}
+h1{margin:0;padding:20px;font-size:22px}
+#lista{display:grid;gap:12px;padding:0 16px 24px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+a.k{display:block;background:#1d1d1d;border:1px solid #333;border-radius:12px;padding:16px;color:#eee;text-decoration:none}
+a.k b{font-size:18px}a.k span{display:block;color:#aaa;font-size:14px;margin-top:4px}
+.p{padding:0 20px;color:#aaa}
+</style></head><body>
+<h1>🏠 Moje kuće</h1>
+<div id="lista"><p class="p">Učitavam…</p></div>
+<script>
+fetch('kuce.json?'+Date.now()).then(r=>r.json()).then(k=>{
+  const l=document.getElementById('lista');
+  if(!k.length){l.innerHTML='<p class="p">Još nema kuća. U Claude Code otvori repozitorij kuce, pošalji tlocrt i napiši: kreni.</p>';return;}
+  l.innerHTML='';
+  k.slice().reverse().forEach(x=>{const a=document.createElement('a');a.className='k';a.href=x.mapa+'/';
+    a.innerHTML='<b></b><span></span>';a.querySelector('b').textContent=x.naziv;
+    a.querySelector('span').textContent=(x.opis||'')+(x.datum?' · '+x.datum:'');l.appendChild(a);});
+}).catch(()=>{document.getElementById('lista').innerHTML='<p class="p">Greška pri učitavanju.</p>';});
+</script></body></html>
